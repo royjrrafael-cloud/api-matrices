@@ -1,0 +1,79 @@
+### Cambia esta URL por la de tu despliegue (por ejemplo https://api-matrices.onrender.com)
+@baseUrl = http://127.0.0.1:8000
+
+### 1. Login con un usuario válido
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "alumno",
+  "password": "Alumno2026!"
+}
+
+### Se guarda el token de la respuesta anterior
+@token = {{login.response.body.access_token}}
+
+### 2. Multiplicación de matrices (A 2x3 por B 3x2 = 2x2)
+POST {{baseUrl}}/multiplica
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "matriz_a": [[1, 2, 3], [4, 5, 6]],
+  "matriz_b": [[7, 8], [9, 10], [11, 12]]
+}
+
+### 3. Información del usuario autenticado
+GET {{baseUrl}}/credenciales
+Authorization: Bearer {{token}}
+
+
+### ---------- Casos de error ----------
+
+### Login con contraseña incorrecta (401)
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "alumno",
+  "password": "clave-equivocada"
+}
+
+### Login del segundo usuario de prueba
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "docente",
+  "password": "Docente2026!"
+}
+
+### Matrices incompatibles: A 2x2 y B 3x1 (422)
+POST {{baseUrl}}/multiplica
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "matriz_a": [[1, 2], [3, 4]],
+  "matriz_b": [[1], [2], [3]]
+}
+
+### Matriz no rectangular (422)
+POST {{baseUrl}}/multiplica
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "matriz_a": [[1, 2], [3]],
+  "matriz_b": [[1], [2]]
+}
+
+### Multiplicar sin token (401)
+POST {{baseUrl}}/multiplica
+Content-Type: application/json
+
+{
+  "matriz_a": [[1]],
+  "matriz_b": [[2]]
+}

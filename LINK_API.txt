@@ -1,0 +1,9 @@
+Link público de la API:
+https://[COLOCAR-AQUI-LA-URL-DEL-DESPLIEGUE]
+
+Documentación Swagger:
+https://[COLOCAR-AQUI-LA-URL-DEL-DESPLIEGUE]/docs
+
+Usuarios de prueba:
+  alumno  / Alumno2026!
+  docente / Docente2026!
